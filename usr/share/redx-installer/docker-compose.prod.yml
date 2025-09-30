@@ -1,0 +1,690 @@
+# version: "3.7"
+
+# services:
+#   frontend:
+#     image: registry.easemyai.com/redx/redx_frontend:2.1.0
+#     secrets:
+#       - ip
+#       - private_key
+#       - public_key
+#     networks:
+#       - redx
+
+#   static_server:
+#     image: registry.easemyai.com/redx/redx_static_server:2.1.0
+#     environment:
+#       ETCD_HOST: etcd
+#       ETCD_PORT: 4001
+#     volumes:
+#       - /etc/localtime:/etc/localtime:ro
+#       - /etc/timezone:/etc/timezone:ro
+#       - /mnt/static_server:/home/node/app/static_server
+#     secrets:
+#       - ip
+#       - private_key
+#       - public_key
+#     networks:
+#       - redx
+
+#   user_authentication:
+#     image: registry.easemyai.com/redx/redx_user_authentication:2.1.0
+#     command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+#     volumes:
+#       - /etc/localtime:/etc/localtime:ro
+#       - /etc/timezone:/etc/timezone:ro
+#     secrets:
+#       - ip
+#       - private_key
+#       - public_key
+#     networks:
+#       - redx
+
+#   notification_management:
+#     image: registry.easemyai.com/redx/redx_notification_management:2.1.0
+#     command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+#     volumes:
+#       - /etc/localtime:/etc/localtime:ro
+#       - /etc/timezone:/etc/timezone:ro
+#       - /mnt/static_server:/home/redx/code/static_server
+#     secrets:
+#       - ip
+#       - private_key
+#       - public_key
+#     networks:
+#       - redx
+
+#   user_management:
+#     image: registry.easemyai.com/redx/redx_user_management:2.1.0
+#     command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+#     volumes:
+#       - /etc/localtime:/etc/localtime:ro
+#       - /etc/timezone:/etc/timezone:ro
+#       - /mnt/static_server/user_management:/home/redx/code/static_server
+#     secrets:
+#       - ip
+#       - private_key
+#       - public_key
+#     networks:
+#       - redx
+
+#   service_management:
+#     image: registry.easemyai.com/redx/redx_service_management:2.1.0
+#     command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+#     volumes:
+#       - /etc/localtime:/etc/localtime:ro
+#       - /etc/timezone:/etc/timezone:ro
+#       - /mnt/static_server:/home/redx/code/static_server
+#     secrets:
+#       - ip
+#       - private_key
+#       - public_key
+#     networks:
+#       - redx
+
+#   device_management:
+#     image: registry.easemyai.com/redx/redx_device_management:2.1.0
+#     command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+#     volumes:
+#       - /etc/localtime:/etc/localtime:ro
+#       - /etc/timezone:/etc/timezone:ro
+#       - /mnt/static_server/device_management:/home/redx/code/static_server
+#     secrets:
+#       - ip
+#       - private_key
+#       - public_key
+#     networks:
+#       - redx
+
+#   schedule_management:
+#     image: registry.easemyai.com/redx/redx_schedule_management:2.1.0
+#     command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+#     volumes:
+#       - /etc/localtime:/etc/localtime:ro
+#       - /etc/timezone:/etc/timezone:ro
+#       - /mnt/static_server/schedule_management:/home/redx/code/static_server
+#     secrets:
+#       - ip
+#       - private_key
+#       - public_key
+#     networks:
+#       - redx
+
+#   alert_management:
+#     image: registry.easemyai.com/redx/redx_alert_management:2.1.0
+#     command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+#     volumes:
+#       - /etc/localtime:/etc/localtime:ro
+#       - /etc/timezone:/etc/timezone:ro
+#       - /mnt/static_server:/home/redx/code/static_server
+#       # - ${PWD}/alert_management:/home/redx/code
+#     secrets:
+#       - ip
+#       - private_key
+#       - public_key
+#     networks:
+#       - redx
+
+#   file_manager:
+#     image: registry.easemyai.com/redx/redx_file_manager:2.1.0
+#     command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+#     volumes:
+#       - /etc/localtime:/etc/localtime:ro
+#       - /etc/timezone:/etc/timezone:ro
+#       - /mnt/static_server:/home/redx/code/static_server
+#     secrets:
+#       - ip
+#       - private_key
+#       - public_key
+#     networks:
+#       - redx
+
+#   widget_management:
+#     image: registry.easemyai.com/redx/redx_widget_management:2.1.0
+#     command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+#     volumes:
+#       - /etc/localtime:/etc/localtime:ro
+#       - /etc/timezone:/etc/timezone:ro
+#       - /mnt/static_server/widget_management:/home/redx/code/static_server
+#     secrets:
+#       - ip
+#       - private_key
+#       - public_key
+#     networks:
+#       - redx
+
+#   socket_management:
+#     image: registry.easemyai.com/redx/redx_socket_management:2.1.0
+#     command: [ "./wait-for-it.sh", "kafka:9094", "--strict", "--", "python3", "run.py" ]
+#     volumes:
+#       - /etc/localtime:/etc/localtime:ro
+#       - /etc/timezone:/etc/timezone:ro
+#     secrets:
+#       - ip
+#       - private_key
+#       - public_key
+#     networks:
+#       - redx
+
+#   map_management:
+#     image: registry.easemyai.com/redx/redx_map_management:2.1.0
+#     command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+#     volumes:
+#       - /etc/localtime:/etc/localtime:ro
+#       - /etc/timezone:/etc/timezone:ro
+#       - /mnt/static_server/map_management:/home/redx/code/static_server
+#     secrets:
+#       - ip
+#       - private_key
+#       - public_key
+#     networks:
+#       - redx
+
+#   logs_management:
+#     build:
+#       context: ./logs_management
+#       dockerfile: Dockerfile
+#     image: registry.easemyai.com/redx/redx_logs_management:2.1.0
+#     command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+#     volumes:
+#       - /etc/localtime:/etc/localtime:ro
+#       - /etc/timezone:/etc/timezone:ro
+#       - /mnt/static_server/logs_management:/home/redx/code/static_server
+#       # - ${PWD}/logs_management:/home/redx/code
+#     secrets:
+#       - ip
+#       - private_key
+#       - public_key
+#     networks:
+#       - redx
+#   # player:
+#   #   image: registry.easemyai.com/redx/redx_mediakit:2.1.0
+#   #   volumes:
+#   #     - /etc/localtime:/etc/localtime:ro
+#   #     - /etc/timezone:/etc/timezone:ro
+#   #     - /mnt/static_server/recorder/recordings:/opt/media/bin/www/record/record
+#   #     - /mnt/recordingcache:/opt/media/bin/www/cached/
+#   #     - /mnt/static_server/playback/config.ini:/opt/media/conf/config.ini
+#   #   ports:
+#   #     - 1935:1935
+#   #     - 8443:443
+#   #     - 8554:554
+#   #     - 10000:10000
+#   #     - 10000:10000/udp
+#   #     - 8000:8000/udp
+#   #     - 9000:9000/udp
+#   #   networks:
+#   #     - redx
+
+#   # playback:
+#   #   image: registry.easemyai.com/redx/redx_stream_controller:2.1.0
+#   #   volumes:
+#   #     - /etc/localtime:/etc/localtime:ro
+#   #     - /etc/timezone:/etc/timezone:ro
+#   #     - /mnt/recordingcache:/home/redx/code/www/cached
+#   #     - /mnt/static_server/recorder/recordings:/home/redx/code/www/record/record
+#   #   secrets:
+#   #     - ip
+#   #   networks:
+#   #     - redx
+
+# networks:
+#   redx:
+#     name: redx
+#     driver: bridge
+#     attachable: true
+
+# secrets:
+#   ip:
+#     name: ip
+#     file: /mnt/ip.txt
+#   private_key:
+#     name: private_key
+#     file: /mnt/private_key.pem
+#   public_key:
+#     name: public_key
+#     file: /mnt/public_key.pem
+version: "3.7"
+
+services:
+  frontend:
+    image: registry.easemyai.com/redx/redx_frontend:2.1.0
+    secrets:
+      - ip
+      - private_key
+      - public_key
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.role == worker # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  static_server:
+    image: registry.easemyai.com/redx/redx_static_server:2.1.0
+    environment:
+      ETCD_HOST: etcd
+      ETCD_PORT: 4001
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /mnt/static_server:/home/node/app/static_server
+    secrets:
+      - ip
+      - private_key
+      - public_key
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.role == worker # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  user_authentication:
+    image: registry.easemyai.com/redx/redx_user_authentication:2.1.0
+    command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+    secrets:
+      - ip
+      - private_key
+      - public_key
+    networks:
+      - redx
+    deploy:
+      replicas: 2 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.role == worker # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  notification_management:
+    image: registry.easemyai.com/redx/redx_notification_management:2.1.0
+    command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /mnt/static_server:/home/redx/code/static_server
+    secrets:
+      - ip
+      - private_key
+      - public_key
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.role == worker # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  user_management:
+    image: registry.easemyai.com/redx/redx_user_management:2.1.0
+    command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /mnt/static_server/user_management:/home/redx/code/static_server
+    secrets:
+      - ip
+      - private_key
+      - public_key
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.role == worker # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  service_management:
+    image: registry.easemyai.com/redx/redx_service_management:2.1.0
+    command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /mnt/static_server:/home/redx/code/static_server
+    secrets:
+      - ip
+      - private_key
+      - public_key
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.role == worker # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  device_management:
+    image: registry.easemyai.com/redx/redx_device_management:2.1.0
+    command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /mnt/static_server/device_management:/home/redx/code/static_server
+    secrets:
+      - ip
+      - private_key
+      - public_key
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.role == worker # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  schedule_management:
+    image: registry.easemyai.com/redx/redx_schedule_management:2.1.0
+    command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /mnt/static_server/schedule_management:/home/redx/code/static_server
+    secrets:
+      - ip
+      - private_key
+      - public_key
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.role == worker # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  alert_management:
+    image: registry.easemyai.com/redx/redx_alert_management:2.1.0
+    command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /mnt/static_server:/home/redx/code/static_server
+    secrets:
+      - ip
+      - private_key
+      - public_key
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.role == worker # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  file_manager:
+    image: registry.easemyai.com/redx/redx_file_manager:2.1.0
+    command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /mnt/static_server:/home/redx/code/static_server
+    secrets:
+      - ip
+      - private_key
+      - public_key
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.role == worker # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  widget_management:
+    image: registry.easemyai.com/redx/redx_widget_management:2.1.0
+    command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /mnt/static_server/widget_management:/home/redx/code/static_server
+    secrets:
+      - ip
+      - private_key
+      - public_key
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.role == worker # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  socket_management:
+    image: registry.easemyai.com/redx/redx_socket_management:2.1.0
+    command: [ "./wait-for-it.sh", "kafka:9094", "--strict", "--", "python3", "run.py" ]
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+    secrets:
+      - ip
+      - private_key
+      - public_key
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.role == worker # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  map_management:
+    image: registry.easemyai.com/redx/redx_map_management:2.1.0
+    command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /mnt/static_server/map_management:/home/redx/code/static_server
+    secrets:
+      - ip
+      - private_key
+      - public_key
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.role == worker # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  logs_management:
+    build:
+      context: ./logs_management
+      dockerfile: Dockerfile
+    image: registry.easemyai.com/redx/redx_logs_management:2.1.0
+    command: [ "./wait-for-it.sh", "kong:8001", "--strict", "--", "python3", "run.py" ]
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /mnt/static_server/logs_management:/home/redx/code/static_server
+    secrets:
+      - ip
+      - private_key
+      - public_key
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.role == worker # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  player:
+    image: registry.easemyai.com/redx/redx_mediakit:2.1.0
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /mnt/static_server/recorder/recordings:/opt/media/bin/www/record/record
+      - /mnt/recordingcache:/opt/media/bin/www/cached/
+      - /mnt/static_server/playback/config.ini:/opt/media/conf/config.ini
+    ports:
+      - 1935:1935
+      - 8443:443
+      - 8554:554
+      - 10000:10000
+      - 10000:10000/udp
+      - 8000:8000/udp
+      - 9000:9000/udp
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.recording == true # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  playback:
+    image: registry.easemyai.com/redx/redx_stream_controller:2.1.0
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /mnt/recordingcache:/home/redx/code/www/cached
+      - /mnt/static_server/recorder/recordings:/home/redx/code/www/record/record
+    secrets:
+      - ip
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.recording == true # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  vms:
+    image: registry.easemyai.com/redx/redx_vms:2.1.0
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /mnt/static_server/restreamer:/home/redx/code/static_server
+    secrets:
+      - ip
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.recording == true # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  source_management:
+    image: registry.easemyai.com/redx/redx_source_management:2.1.0
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /mnt/static_server/source_management:/home/redx/code/static_server
+    secrets:
+      - ip
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.role == worker # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  onvif:
+    image: registry.easemyai.com/redx/redx_onvif:2.1.0
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+    secrets:
+      - ip
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.role == worker # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  restreamer:
+    image: registry.easemyai.com/redx/redx_restreamer:2.1.0
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /mnt/static_server/restreamer:/config
+    secrets:
+      - ip
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.recording == true # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+  recorder:
+    image: registry.easemyai.com/redx/redx_recorder:2.1.0
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /mnt/static_server/recorder:/home/redx/code/static_server
+    secrets:
+      - ip
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Add redundancy with 2 replicas
+      placement:
+        constraints:
+          - node.labels.recording == true # Only run on worker nodes
+      restart_policy:
+        condition: on-failure
+
+networks:
+  redx:
+    name: redx
+    driver: overlay
+    attachable: true
+
+secrets:
+  ip:
+    name: ip
+    file: /mnt/ip.txt
+  private_key:
+    name: private_key
+    file: /mnt/private_key.pem
+  public_key:
+    name: public_key
+    file: /mnt/public_key.pem

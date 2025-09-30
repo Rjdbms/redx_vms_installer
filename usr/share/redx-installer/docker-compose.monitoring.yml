@@ -1,0 +1,111 @@
+version: "3"
+
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - 9090:9090
+    volumes:
+      - ${PWD}/configs/monitoring_configs/prometheus_data/prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Run 2 replicas of Prometheus for redundancy
+      placement:
+        constraints:
+          - node.labels.recording == true # Ensure it runs on worker nodes
+      restart_policy:
+        condition: on-failure # Restart on failure
+
+  grafana:
+    image: grafana/grafana
+    container_name: grafana
+    ports:
+      - 3000:3000
+    volumes:
+      - ${PWD}/configs/monitoring_configs/grafana_data:/var/lib/grafana
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Run 2 replicas of Grafana for redundancy
+      placement:
+        constraints:
+          - node.labels.recording == true # Ensure it runs on worker nodes
+      restart_policy:
+        condition: on-failure # Restart on failure
+
+  loki:
+    image: grafana/loki:latest
+    ports:
+      - 3100:3100
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Run 2 replicas of Loki for redundancy
+      placement:
+        constraints:
+          - node.labels.recording == true # Ensure it runs on worker nodes
+      restart_policy:
+        condition: on-failure # Restart on failure
+
+  promtail:
+    image: grafana/promtail:latest
+    volumes:
+      - ${PWD}/configs/monitoring_configs/promtail/promtail.yaml:/etc/promtail/config.yaml
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: [ "-config.file=/etc/promtail/config.yaml" ]
+    networks:
+      - redx
+    depends_on:
+      - loki
+    deploy:
+      replicas: 1 # Run 2 replicas of Promtail for redundancy
+      placement:
+        constraints:
+          - node.labels.recording == true # Ensure it runs on worker nodes
+      restart_policy:
+        condition: on-failure # Restart on failure
+
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: node-exporter
+    ports:
+      - "9100:9100"
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    command:
+      - "--path.procfs=/host/proc"
+      - "--path.sysfs=/host/sys"
+      - "--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|rootfs|run|image)($$|/)"
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Run 2 replicas of Node Exporter for redundancy
+      placement:
+        constraints:
+          - node.labels.recording == true # Ensure it runs on worker nodes
+      restart_policy:
+        condition: on-failure # Restart on failure
+
+  blackbox_exporter:
+    image: prom/blackbox-exporter:latest
+    container_name: blackbox-exporter
+    ports:
+      - "9115:9115"
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Run 2 replicas of Blackbox Exporter for redundancy
+      placement:
+        constraints:
+          - node.labels.recording == true # Ensure it runs on worker nodes
+      restart_policy:
+        condition: on-failure # Restart on failure
+
+networks:
+  redx:
+    name: redx
+    driver: overlay
+    attachable: true

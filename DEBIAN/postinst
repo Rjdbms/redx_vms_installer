@@ -1,0 +1,20 @@
+#!/bin/bash
+set -e
+# Execute the setup script
+if [ -f "/usr/bin/setup.sh" ]; then
+    echo "Running setup.sh..."
+    # cat /usr/bin/setup.sh
+    /usr/bin/setup.sh
+else
+    echo "Setup script not found!" >&2
+    exit 1
+fi
+
+echo "setup has completed!"
+
+
+
+
+
+
+

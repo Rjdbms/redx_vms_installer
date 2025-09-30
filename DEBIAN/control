@@ -1,0 +1,9 @@
+Package: REDX
+Version: 2.0
+Architecture: all
+Maintainer: EASE MY AI PRIVATE LIMITED <support@easemyai.com>
+Depends: python3, curl, wget, openssh-server, net-tools, ffmpeg, libhdf5-dev, libffi-dev, qrencode, ntp, ifmetric, dialog, zip, unzip, network-manager, traceroute, ca-certificates, gnupg, iperf
+Installed-Size: 2500000
+Homepage: https://easemyai.com
+Description: All-in-one solution to streamline your operations and enhance productivity effortlessly.
+ REDX revolutionizes how businesses harness their data by transforming raw inputs into actionable insights. Our platform seamlessly integrates with various data sources to optimize operations and drive growth.

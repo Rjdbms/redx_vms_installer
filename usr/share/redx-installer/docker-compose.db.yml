@@ -1,0 +1,38 @@
+# version: "3.7"
+
+services:
+  mongo:
+    image: registry.easemyai.com/redx/redx_mongo:7.0.9
+    volumes:
+      - mongo-data:/data/db
+      - ${PWD}/configs/mongo/init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+    ports:
+      - 27017:27017
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Set the number of replicas you want, this can be adjusted based on your failover requirement
+      placement:
+        constraints:
+          - node.labels.recording == true # Only run on nodes with the label
+      restart_policy:
+        condition: on-failure # Restart the service on failure
+
+volumes:
+  mongo-data:
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: /mnt/mongo_data
+
+networks:
+  redx:
+    name: redx
+    driver: overlay
+    attachable: true
+
+secrets:
+  ip:
+    name: ip
+    file: /mnt/ip.txt

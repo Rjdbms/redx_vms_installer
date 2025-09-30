@@ -1,0 +1,6 @@
+# for install
+sudo apt install -f ./redx-installer.deb -y
+
+for uninstall bash ./uninstall.sh
+
+dpkg -b redx-installer/

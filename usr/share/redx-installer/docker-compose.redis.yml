@@ -1,0 +1,38 @@
+version: "3.7"
+
+services:
+  redis:
+    image: registry.easemyai.com/redx/redx_redis:7.2
+    ports:
+      - 6379:6379
+    command: [ "redis-server", "--save 20 1", "--loglevel warning" ]
+    volumes:
+      - cache:/data
+    networks:
+      - redx
+    deploy:
+      replicas: 1 # Run 2 replicas for redundancy
+      placement:
+        constraints:
+          - node.labels.recording == true # Only run on worker nodes
+      restart_policy:
+        condition: on-failure # Restart on failure
+
+networks:
+  redx:
+    name: redx
+    driver: overlay
+    attachable: true
+
+secrets:
+  ip:
+    name: ip
+    file: /mnt/ip.txt
+
+volumes:
+  cache:
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: /mnt/cache
