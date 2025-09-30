@@ -278,7 +278,7 @@ services:
     networks:
       - redx
     deploy:
-      replicas: 1 # Add redundancy with 2 replicas
+      replicas: 1 # Add redundancy with 2 replicas {rajesh}
       placement:
         constraints:
           - node.labels.role == worker # Only run on worker nodes
